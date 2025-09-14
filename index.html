@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahia Glô Supreme - Manifesto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    :root {
+        --forest-dark: #1a3d2e;
+        --forest-medium: #2d5016;
+        --forest-light: #4a7c23;
+        --amazon-green: #6cb04a;
+        --gold-luxury: #d4af37;
+        --gold-light: #f4e6a1;
+        --cream-white: #faf8f3;
+        --warm-beige: #f5f1e8;
+        --text-dark: #2c2c2c;
+        --text-medium: #555;
+        --accent-copper: #cd853f;
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        line-height: 1.8;
+        color: var(--text-dark);
+        background: var(--cream-white);
+        overflow-x: hidden;
+    }
+
+    /* Animated background particles */
+    .bg-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--amazon-green);
+        border-radius: 50%;
+        opacity: 0.3;
+        animation: float-particles 15s linear infinite;
+    }
+
+    @keyframes float-particles {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 0.3;
+        }
+        90% {
+            opacity: 0.3;
+        }
+        100% {
+            transform: translateY(-100px) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* Header */
+    .header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(250, 248, 243, 0.95);
+        backdrop-filter: blur(20px);
+        z-index: 1000;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .logo {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.2rem;
+        font-weight: 600;
+        color: var(--forest-dark);
+        text-decoration: none;
+        position: relative;
+        letter-spacing: 1px;
+    }
+
+    .logo::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--gold-luxury), var(--accent-copper));
+        border-radius: 1px;
+    }
+
+    /* Hero Section */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-medium) 50%, var(--forest-light) 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M50 50c0-27.614 22.386-50 50-50s50 22.386 50 50-22.386 50-50 50-50-22.386-50-50zm25-50c0-13.807 11.193-25 25-25s25 11.193 25 25-11.193 25-25 25-25-11.193-25-25z'/%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+
+    .hero-content {
+        text-align: center;
+        color: white;
+        z-index: 2;
+        position: relative;
+        max-width: 800px;
+        padding: 0 20px;
+    }
+
+    .hero-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        display: block;
+        animation: gentle-pulse 4s ease-in-out infinite;
+    }
+
+    .hero-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(3.5rem, 8vw, 7rem);
+        font-weight: 300;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        letter-spacing: 2px;
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+        font-weight: 300;
+        margin-bottom: 3rem;
+        opacity: 0.9;
+        letter-spacing: 1px;
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        font-size: 0.9rem;
+        opacity: 0.7;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes gentle-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+        40% { transform: translateX(-50%) translateY(-10px); }
+        60% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* Main Content */
+    .manifesto-section {
+        padding: 120px 0;
+        background: var(--cream-white);
+        position: relative;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 80px;
+    }
+
+    .section-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        color: var(--forest-dark);
+        margin-bottom: 1rem;
+        font-weight: 600;
+        position: relative;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold-luxury), var(--amazon-green));
+        border-radius: 2px;
+    }
+
+    .manifesto-text {
+        font-size: 1.1rem;
+        line-height: 2.2;
+        text-align: center;
+        color: var(--text-dark);
+    }
+
+    .manifesto-paragraph {
+        margin-bottom: 3rem;
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+    }
+
+    .manifesto-paragraph.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .highlight {
+        font-weight: 600;
+        color: var(--forest-medium);
+        position: relative;
+    }
+
+    .brand-emphasis {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.15em;
+        font-weight: 600;
+        color: var(--forest-dark);
+        letter-spacing: 0.5px;
+    }
+
+    .verse-block {
+        font-style: italic;
+        color: var(--forest-light);
+        margin: 1.5rem 0;
+        padding-left: 2rem;
+        border-left: 3px solid var(--gold-luxury);
+    }
+
+    .closing-statement {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.2rem;
+        font-weight: 600;
+        color: var(--forest-dark);
+        text-align: center;
+        margin-top: 4rem;
+        padding: 2rem;
+        background: linear-gradient(135deg, var(--warm-beige), var(--gold-light));
+        border-radius: 15px;
+        border: 1px solid var(--gold-luxury);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .closing-statement::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+        animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    /* Applications Section */
+    .applications-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, var(--warm-beige) 0%, var(--cream-white) 100%);
+    }
+
+    .applications-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .application-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        border-top: 4px solid var(--gold-luxury);
+    }
+
+    .application-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .application-card:hover::before {
+        left: 100%;
+    }
+
+    .application-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    }
+
+    .card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        display: block;
+    }
+
+    .card-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--forest-dark);
+        margin-bottom: 1rem;
+    }
+
+    .card-description {
+        color: var(--text-medium);
+        line-height: 1.7;
+        font-size: 0.95rem;
+    }
+
+    /* Decorative Elements */
+    .decorative-leaf {
+        position: absolute;
+        font-size: 1.5rem;
+        color: var(--amazon-green);
+        opacity: 0.3;
+        animation: gentle-sway 6s ease-in-out infinite;
+    }
+
+    .decorative-leaf:nth-child(odd) {
+        animation-delay: 2s;
+    }
+
+    @keyframes gentle-sway {
+        0%, 100% { transform: rotate(-5deg); }
+        50% { transform: rotate(5deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 3rem;
+        }
+        
+        .manifesto-text {
+            font-size: 1rem;
+            line-height: 2;
+        }
+        
+        .closing-statement {
+            font-size: 1.8rem;
+            padding: 1.5rem;
+        }
+        
+        .applications-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .application-card {
+            padding: 2rem;
+        }
+    }
+
+    /* Smooth transitions */
+    * {
+        transition: color 0.3s ease, background-color 0.3s ease;
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="bg-particles" id="particles"></div>
+
+```
+<!-- Header -->
+<header class="header">
+    <div class="header-content">
+        <a href="#" class="logo">Bahia Glô Supreme</a>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-icon">🌿</span>
+        <h1 class="hero-title">Manifesto</h1>
+        <p class="hero-subtitle">Beleza que já é sua</p>
+    </div>
+    <div class="scroll-indicator">
+        ↓ Descubra nossa essência
+    </div>
+</section>
+
+<!-- Manifesto Section -->
+<section class="manifesto-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Bahia Glô Supreme</h2>
+        </div>
+
+        <div class="manifesto-text">
+            <div class="manifesto-paragraph">
+                <p><span class="highlight">Nós escolhemos a abundância.</span><br>
+                A abundância da floresta, da ciência e da beleza que já existe em cada corpo.</p>
+            </div>
+
+            <div class="manifesto-paragraph">
+                <p>A <span class="brand-emphasis">Bahia Glô Supreme</span> nasce do encontro da Amazônia com a alta performance.<br>
+                <span class="highlight">Não é promessa de futuro — é presença. É agora.</span><br>
+                Cada textura gel-creme, cada ativo de firmeza, cada toque seco que se funde à pele já carrega o poder natural que escolhemos viver.</p>
+            </div>
+
+            <div class="manifesto-paragraph">
+                <p>Não seguimos a escassez, não pedimos por espaço:<br>
+                <span class="highlight">nós já somos o espaço.</span><br>
+                Luxo natural, consciente e supremo.</p>
+            </div>
+
+            <div class="manifesto-paragraph">
+                <p>Somos a escolha de quem entende que <span class="highlight">beleza não é excesso, é essência.</span><br>
+                De quem vive a leveza de estar bem em sua própria pele.<br>
+                De quem reconhece que a floresta é abundância — e nós apenas refletimos essa abundância no espelho do mundo.</p>
+            </div>
+
+            <div class="manifesto-paragraph">
+                <div class="verse-block">
+                    <p><span class="brand-emphasis">Bahia Glô Supreme</span> não compete:<br>
+                    ela inspira.<br>
+                    Não corre atrás:<br>
+                    ela flui.<br>
+                    Não pede reconhecimento:<br>
+                    ela já é reconhecida.</p>
+                </div>
+            </div>
+
+            <div class="manifesto-paragraph">
+                <p>Nós escolhemos um caminho onde natureza e ciência se encontram,<br>
+                onde Brasil e mundo se conectam,<br>
+                onde o corpo e a alma celebram sua própria supremacia natural.</p>
+            </div>
+
+            <div class="closing-statement">
+                <p>Bahia Glô Supreme. Beleza que já é sua.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decorative elements -->
+    <div class="decorative-leaf" style="top: 15%; left: 10%;">🍃</div>
+    <div class="decorative-leaf" style="top: 60%; right: 8%;">🌱</div>
+    <div class="decorative-leaf" style="top: 85%; left: 15%;">🌿</div>
+</section>
+
+<!-- Applications Section -->
+<section class="applications-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Aplicações</h2>
+            <p style="color: var(--text-medium); font-size: 1.1rem; margin-top: 1rem;">
+                Este manifesto pode ser utilizado estrategicamente em diversos contextos
+            </p>
+        </div>
+
+        <div class="applications-grid">
+            <div class="application-card">
+                <span class="card-icon">🌐</span>
+                <h3 class="card-title">Website Institucional</h3>
+                <p class="card-description">
+                    Na home do site, seção "Nossa Essência" ou "Manifesto", criando conexão emocional imediata com visitantes e fortalecendo o brand awareness.
+                </p>
+            </div>
+
+            <div class="application-card">
+                <span class="card-icon">📊</span>
+                <h3 class="card-title">Apresentações Corporativas</h3>
+                <p class="card-description">
+                    Material institucional para investidores, distribuidores e parceiros, comunicando valores, posicionamento e diferencial competitivo da marca.
+                </p>
+            </div>
+
+            <div class="application-card">
+                <span class="card-icon">🎬</span>
+                <h3 class="card-title">Campanhas & Vídeos</h3>
+                <p class="card-description">
+                    Conteúdo para campanhas publicitárias com narração poderosa, combinando imagens da Amazônia com lifestyle premium e sofisticado.
+                </p>
+            </div>
+
+            <div class="application-card">
+                <span class="card-icon">👥</span>
+                <h3 class="card-title">Cultura Organizacional</h3>
+                <p class="card-description">
+                    Materiais de treinamento interno para alinhar toda a equipe aos valores da marca e manter a vibração de abundância na organização.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Create floating particles
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 20;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 5) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, index * 200);
+            }
+        });
+    }, observerOptions);
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        createParticles();
+        
+        // Observe manifesto paragraphs
+        document.querySelectorAll('.manifesto-paragraph').forEach(paragraph => {
+            observer.observe(paragraph);
+        });
+
+        // Observe application cards
+        document.querySelectorAll('.application-card').forEach((card, index) => {
+            card.style.animationDelay = (index * 0.1) + 's';
+            observer.observe(card);
+        });
+    });
+
+    // Smooth scrolling for internal links
+    document.addEventListener('click', (e) => {
+        if (e.target.matches('a[href^="#"]')) {
+            e.preventDefault();
+            const target = document.querySelector(e.target.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    });
+
+    // Parallax effect for hero
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero');
+        if (hero) {
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+    });
+</script>
+```
+
+</body>
+</html>
